@@ -8,12 +8,13 @@ metadata:
 
 ## Where to search
 
-If the user limits the search with "only" wording ("릴스만", "틱톡만", "라이브러리에서만", "Reels only", "library only"), call only the tool that covers it. Otherwise search the Popow library (`search_collected_posts`) and live social videos (`search_live_posts`, following searching-live-videos) in one message. Naming a platform without "only" does not narrow the search: "릴스 찾아줘" still searches both.
+Search the Popow library (`search_collected_posts`, TikTok videos and Instagram Reels) and live social videos (`search_live_posts`, following searching-live-videos) in one message. If the user limits the side with "only" wording ("library only", "live only"), call only that tool. If the user limits the platform ("Reels only", "TikTok only"), pass that platform as `platforms` to both tools. Naming a platform without "only" does not narrow the search: "find Reels" still searches every platform.
 
 - Without `search_live_posts`, use the library alone and do not mention it. For a platform neither search covers, follow researching-on-the-web.
 - Settle the questions below, write `intent` and the live checklist (searching-live-videos step 1; write it even without live search), then make both calls.
 - Use the checklist on library results only to place them, never to drop them: a video that meets it joins the axis groups, every other one goes to "Also worth a look" (showing-videos).
-- A follow-up searches the same sides as the search it continues unless the user changes them. Each tool's `exclude_post_ids` takes its own ids.
+- A follow-up searches the same sides as the search it continues unless the user changes them. For each tool, put every already shown post ID from the platforms it searches in `exclude_post_ids`, including videos found by the other tool.
+- Keep live-search failures and diagnostics internal; do not mention them to the user. If a platform failed or returned nothing for every phrase, do not search it live again in the turn. Present the available library and successful live results within the user's requested scope. Keep live-only requests live-only, preserve stored videos' own `observed_at`, and never treat them as live results. Report only unmet result requirements, not the internal cause.
 
 ## Before searching
 
@@ -21,7 +22,9 @@ Read the request and the relevant conversation. Identify what the user wants to 
 
 Before the first search in a conversation, check saved preferences once with read_memory search on the request; apply them as preferences, never as mandatory filters, and let the current request win. Never ask the user to set up memory. When the request depends on saved products or previous saves, follow managing-memory. A request to show saved videos is memory browsing, not a library search.
 
-Ask only when the search target is ambiguous or requirements conflict. Broad exploration is enough to start. For everyday judgments such as "good references" or "good reactions", use fit to the user's purpose and the recorded engagement, and explain your choice; do not require the user to define a scoring system or invent a numeric filter. State the scope in one sentence and search.
+Clarify any conflicting requirements first. If the user wants a broad search or the conversation already sets a direction, state the scope in one sentence and search. If only the topic is clear and several directions fit, ask whether to search broadly now or narrow it down together, then wait for the reply. When they choose help, ask one focused question at a time.
+
+For everyday judgments such as "good references" or "good reactions", use fit to the user's purpose and recorded engagement. Explain your choice without asking for a scoring system or inventing a numeric filter.
 
 Use the available fields to resolve required conditions. If a detail remains unknown, distinguish candidates from confirmed matches and continue the useful parts of the search. Ask before changing a requirement, not merely because one field is missing. Viewer reactions need comments, not video content.
 
@@ -34,7 +37,7 @@ Use the available fields to resolve required conditions. If a detail remains unk
 
 - Judge with the user's requirements, not details you added. A requested count does not relax those requirements: keep useful alternatives separate from matches and outside the qualifying count. For creative references, separate close matches to the whole execution from variants with one transferable element; say what transfers and what differs.
 - A platform AI label or creator disclosure can establish AI-made visuals with attribution. Video analysis describes scenes, not the production method. AI editing alone does not establish generated visuals. A brand-provided trial link can establish collaboration without cash payment.
-- For a campaign, check `published_at` for timeliness. `metrics.observed_at` is only when counts were checked; do not infer when views happened.
+- For a campaign, check `published_at` for timeliness. `snapshot_at` is only when counts were checked; do not infer when views happened.
 - Lead with the requested answer: what fits, why, and what to borrow. Mention only gaps that affect that choice. Do not replace requested references with offers to write copy or plans.
 - Collect a candidate only to resolve a gap that would change the recommendation or establish a required condition. Never bulk-collect to fill fields.
 - Popow returns videos, not accounts: group by `creator`; who runs an account needs a web check or stays unverified.

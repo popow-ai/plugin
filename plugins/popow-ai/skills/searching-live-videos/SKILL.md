@@ -1,6 +1,6 @@
 ---
 name: searching-live-videos
-description: "Use with finding-references for every video reference request, whatever platform it names, when search_live_posts is connected; alone only when the user limits the search to live, Reels or live TikTok: short search phrases, a written checklist to judge each result, one gap-filling search, what viewers said on the picks, and grouping them for show_web_videos."
+description: "Use with finding-references for every video reference request, whatever platform it names, when search_live_posts is connected; alone only when the user limits the search to live results: short search phrases, a written checklist to judge each result, one gap-filling search, what viewers said on the picks, and grouping them for show_web_videos."
 metadata:
   harness-level: L2
   layer: entity
@@ -20,11 +20,11 @@ Keep this brief and use only requirements the user stated.
 
 ## 2. Search
 
-Search once, covering every angle in that single call: each extra call costs a full judging round. Include app or product names only when the user's topic is that product. Keep one page per phrase; a response holds at most 80 videos, so search again with `exclude_post_ids` instead of asking for more pages. Use `conditions` only for date or view limits the user asked for. Pass `platforms` only when the user limits the search to one platform.
+Search once, covering every angle in that single call: each extra call costs a full judging round. Include app or product names only when the user's topic is that product. Omit `pages` to use the platform defaults (Instagram: 2, TikTok: 1). A response holds at most 80 videos and may be cut earlier by its size limit; use `exclude_post_ids` for more results instead of increasing pages. Use `conditions` only for date or view limits the user asked for. Pass `platforms` only when the user limits the search to one platform.
 
 ## 3. Judge every result
 
-Judge the checklist from the returned fields. `is_ad` and `paid_partnership` describe promotion, not the creator-made format. Then decide:
+Judge the checklist from the returned fields. `is_promotional` and `vendor_metadata.is_paid_partnership` describe promotion, not the creator-made format. Then decide:
 
 - **Include**: at least one branch ○, every required item ○, no excluded item ○.
 - **Wider**: at least one branch ○ and nothing × or excluded, but a required item unknown. Put it in "Also worth a look" (showing-videos) with what is unconfirmed.
@@ -34,7 +34,7 @@ Keep which branches matched; you will show them.
 
 ## 4. Fill gaps once
 
-Search again, at most once, only if fewer videos passed than you will show (about 30).
+Search again, at most once, only if fewer videos passed than you will show (about 30). Never search again a platform the tool reported failed or empty for every phrase; follow the result and scope rules in finding-references.
 
 ## 5. Read what viewers said
 
@@ -47,6 +47,8 @@ Pick about 30 included videos, more when more pass and the display has room (sho
 - `title`: a short one-line summary of what the video shows, in the user's language.
 - `reason`: the matched branches and what the user can borrow, in the user's language. When a comment supports it, quote it exactly in its original language with its likes. Under 300 characters; cut a long comment with "…".
 - `group`: the group label.
+
+On the TikTok and Instagram recommendations you choose from this live search, set `from_live_search: true` in `show_web_videos`. With preparation enabled, the display returns a `preparation` receipt. Report any failure. Display is the final tool call for this recommendation.
 
 After the call, explain the useful patterns and what the user can borrow. When comments help, include a few exact excerpts with their own likes and video links.
 

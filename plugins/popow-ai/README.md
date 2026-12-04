@@ -12,7 +12,7 @@ Metrics are observations, not guarantees of current counts or performance. Creat
 
 Install the Popow plugin in your supported Claude app, then connect the Popow MCP server and sign in to your Popow account when prompted. Ask: "Find sunscreen reviews. Show the useful references and tell me what viewers said." To check the connected account, ask: "Check my Popow connection."
 
-This package contains eleven workflow skills and connects to `https://mcp.popow.ai/mcp`. The MCP server runs remotely; this package does not start a local server.
+This package contains 15 workflow skills and connects to `https://mcp.popow.ai/mcp`. The MCP server runs remotely; this package does not start a local server.
 
 [Documentation](https://popow.ai/plugin) · [Support](https://popow.ai/support) · [Privacy policy](https://popow.ai/privacy) · [Terms](https://popow.ai/terms)
 

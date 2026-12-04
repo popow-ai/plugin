@@ -1,5 +1,5 @@
 ---
-name: writing-briefs
+name: writing-reference-reports
 description: "Use when the user wants a brief, proposal, approval note or similar material built from specific TikTok videos or Instagram Reels they chose (saved bookmarks or links): read what Popow stored about them with get_post_context and write the material in the form the user asks for."
 metadata:
   harness-level: L2
@@ -19,8 +19,8 @@ Popow supplies what it stored about the videos; you decide the brief's form, ord
 
 `metadata` is the post as Popow last recorded it:
 
-- `views`, `likes`, `comments` and `shares` were recorded at `observed_at`; they are not live numbers. Posts recorded on different dates, or at different ages after posting, are not directly comparable. Say so when you compare them.
-- `caption` is the creator's own text. `published_at` and `duration_sec` are as stored. A null value is unknown, not zero.
+- `view_count`, `like_count`, `comment_count` and `share_count` were recorded at `snapshot_at`; they are not live numbers. Posts recorded on different dates, or at different ages after posting, are not directly comparable. Say so when you compare them.
+- `description` is the creator's own caption. `published_at` and `duration` are as stored. A null value is unknown, not zero.
 - Popow returns no saves, follower count, creator handle or audience data here. Do not fill them in from memory or estimates. If the brief needs them, say they are missing, or use a source the user gives or one you can cite.
 
 `extractions` are Popow's stored analyses, each with its `version`:

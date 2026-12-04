@@ -1,6 +1,6 @@
 ---
 name: finding-comments
-description: "Use to find comments on a product or topic, most liked first, and to identify consumer problems, complaints and pain points in them when asked, as in 'find comments about X'. Use for topic-based TikTok comment research; use finding-references for video-content analysis and creative references."
+description: "Use to find comments on a product or topic, most liked first, and to identify consumer problems, complaints and pain points in them when asked, as in 'find comments about X'. Use for topic-based TikTok and Instagram comment research; use finding-references for video-content analysis and creative references, and understanding-customers for why target customers buy or hesitate before planning content."
 metadata:
   harness-level: L1
   layer: entity
@@ -34,7 +34,7 @@ By default, list comments in the returned order with the exact text (and optiona
 
 For problems, lead with the strongest supported ones: the problem, an exact excerpt (and optional translation), its `like_count`, the `source_url` and a brief interpretation.
 
-State how many videos supplied comments and the sample size. Describe rankings as within the returned sample, never all TikTok comments. For `no_results`, say no evidence was returned, not "users have no problems". Disclose truncation and unknown likes. Call a problem with only a few likes a "problem candidate with weak reaction evidence"; if no strongly liked problem comment exists, say so instead of padding with weak examples.
+State how many videos supplied comments and the sample size. Describe rankings as within the returned sample, never all platform comments. For `no_results`, say no evidence was returned, not "users have no problems". Disclose truncation and unknown likes. Call a problem with only a few likes a "problem candidate with weak reaction evidence"; if no strongly liked problem comment exists, say so instead of padding with weak examples.
 
 Before finishing, check that every problem has comment support, each like count belongs to that exact comment, quotes and links match, and no interpretation claims more than its evidence. A claim about a negative outcome needs its own comment.
 
