@@ -1,0 +1,13 @@
+{
+  "name": "popow-ai",
+  "version": "1.2.2",
+  "description": "Find trending UGC that works, discover rising creators, and plan your next campaign in one chat.",
+  "author": {
+    "name": "Samyang Popow Inc."
+  },
+  "license": "MIT",
+  "privacyPolicyUrl": "https://popow.ai/privacy",
+  "displayName": "Popow",
+  "homepage": "https://popow.ai",
+  "repository": "https://github.com/popow-ai/plugin"
+}
