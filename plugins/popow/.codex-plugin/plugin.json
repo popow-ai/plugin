@@ -1,0 +1,35 @@
+{
+  "name": "popow",
+  "version": "1.2.9",
+  "description": "Find trending UGC that works, discover rising creators, and plan your next campaign in one chat.",
+  "author": {
+    "name": "Samyang Popow Inc."
+  },
+  "license": "MIT",
+  "interface": {
+    "displayName": "Popow",
+    "shortDescription": "Find and create powerful UGC",
+    "longDescription": "Popow turns your AI agent into a top UGC marketer. Find short-form videos worth referencing, discover rising creators, and plan your next campaign in one chat.\n\nFind UGC references: Describe what you need in plain language, such as \"skincare videos with a good hook.\" Popow searches TikTok and Instagram Reels live.\n\nLearn from real videos: Ask about a video's hook and format, or read what viewers said in the comments. Every reference links to the original video, so you can check it yourself.\n\nFind creators: Tell Popow about your product and get a shortlist of creators. Popow looks for creators who fit your brand and whose content performs well, not just by follower count.\n\nPlan your next video: Turn a reference into a brief, script, or shooting plan for your product. Can't decide right now? Save the videos you like and come back to them later.\n\nA Popow account is required. View counts and other metrics are recorded values and may differ from current numbers. Popow does not verify creator or audience location or demographics. It does not publish videos, message creators, remove watermarks, or grant reuse rights.",
+    "developerName": "Samyang Popow Inc.",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive"
+    ],
+    "defaultPrompt": [
+      "Help me get started with Popow. Check if I'm signed in and have access through a trial or plan, then show me what to do next."
+    ],
+    "websiteURL": "https://popow.ai",
+    "supportURL": "https://popow.ai/support",
+    "privacyPolicyURL": "https://popow.ai/privacy",
+    "termsOfServiceURL": "https://popow.ai/terms",
+    "logo": "./assets/logo.png",
+    "composerIcon": "./assets/logo.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/getting-started-with-popow/SKILL.md"
+    }
+  },
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}
