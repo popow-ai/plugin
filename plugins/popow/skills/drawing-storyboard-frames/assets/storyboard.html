@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="[[language]]">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[[title]]</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;width:92%;max-width:1080px;color:#101114;font:15px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+header,.key,.info{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header,details{padding:16px 0;border-bottom:1px solid #d6d8db}
+header strong{font-size:21px;letter-spacing:-.06em}
+h1{font-size:clamp(26px,3vw,36px);line-height:1.2;margin:23px 0 10px;text-wrap:balance}
+h2{font-size:19px;margin:26px 0 4px}
+p,small,time,header span,.key{color:#45484d}
+p{margin:0}a{color:inherit;text-underline-offset:3px}
+.pairs{display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));gap:14px;margin:16px 0}
+.key{grid-column:1/-1;font-size:13px}
+.key b{font-size:17px;color:#111}
+.new b:before{content:"";display:inline-block;background:#e5ff1c;width:9px;height:9px;border-radius:50%;margin-right:7px}
+figure{margin:0;display:grid;grid-template-rows:subgrid;grid-column:var(--pair);grid-row:span 3;gap:6px}
+.info{font-size:13px}
+img{display:block;width:100%;aspect-ratio:4/5;object-fit:contain;background:#f4f5f6;border-radius:4px}
+figcaption{font-size:14px}
+summary{cursor:pointer;font-weight:650}
+.line{display:grid;grid-template-columns:1fr 2fr 2fr;gap:16px;padding:15px 0;border-top:1px solid #eee;margin-top:10px}
+small{display:block;margin-bottom:5px}
+details img{max-width:680px;aspect-ratio:auto;margin:14px auto}
+footer{font-size:12px;margin:18px 0;color:#45484d}
+@media(max-width:640px){
+  .pairs{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}
+  .key{display:block;grid-row:1;grid-column:auto}
+  .key b{display:block;font-size:15px}
+  .source{grid-column:1}.proposal{grid-column:2}
+  figure{grid-row:calc(3 * var(--pair) - 1)/span 3}
+  .pairs:not(:has(.source)){grid-template-columns:repeat(min(2,var(--count)),minmax(0,1fr))}
+  .pairs:not(:has(.source)) .key{grid-column:1/-1}
+  .pairs:not(:has(.source)) figure{grid-column:auto;grid-row:span 3}
+  .info{display:block;font-size:12px}time{display:block}
+  .line{display:block}.line div{margin-top:10px}
+  figcaption,header span{font-size:13px}
+}
+@media print{figure,.line{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><strong>Popow</strong><span>[[platform_and_duration]]</span></header>
+<h1>[[title]]</h1>
+<p>[[brief]]</p>
+<!-- Repeat section per opening, then once for the shared ending. -->
+<section>
+<h2>[[version_and_style]]</h2>
+<!-- Without a source, remove the original key and source figures. -->
+<!-- Repeat this grid in groups of up to five. Set count to the actual number of pairs. -->
+<div class="pairs" style="--count:[[count]]">
+<div class="key"><b>[[source_label]]</b><a href="[[source_url]]" target="_blank" rel="noopener noreferrer">[[source_name]] ↗</a></div>
+<!-- Repeat source figures in order. Number pairs from 1 within each grid. -->
+<figure class="source" style="--pair:[[pair]]">
+<div class="info"><b>[[source_role]]</b><time>[[source_time]]</time></div>
+<img src="[[source_data_uri]]" alt="[[source_alt]]">
+<figcaption>[[source_action]]</figcaption>
+</figure>
+<div class="key new"><b>[[storyboard_label]]</b><span>[[image_origin]]</span></div>
+<!-- Repeat proposal figures in the same order. -->
+<figure class="proposal" style="--pair:[[pair]]">
+<div class="info"><b>[[role]]</b><time>[[interval]]</time></div>
+<img src="[[shot_data_uri]]" alt="[[shot_alt]]">
+<figcaption>[[action]]</figcaption>
+</figure>
+</div>
+<details>
+<summary>[[script_and_shooting_notes]]</summary>
+<p>[[shooting_setup]]</p>
+<!-- Repeat for every proposed cut. -->
+<div class="line">
+<b>[[interval]] · [[role]]</b>
+<div><small>[[dialogue_label]]</small>[[dialogue_and_translation]]</div>
+<div><small>[[on_screen_label]]</small>[[copy_and_translation]]<p>[[direction]]</p></div>
+</div>
+</details>
+</section>
+<footer>[[pairing_and_timing_note]]</footer>
+</body>
+</html>
